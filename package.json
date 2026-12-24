@@ -1,0 +1,18 @@
+{
+  "name": "chess-opening-trainer",
+  "productName": "Chess Opening Trainer",
+  "version": "1.0.0",
+  "description": "Desktop chess opening trainer with Stockfish 19, an opening database and game review",
+  "main": "main.js",
+  "license": "GPL-3.0-or-later",
+  "scripts": {
+    "postinstall": "node scripts/copy-engine.js",
+    "start": "electron .",
+    "package": "electron-packager . \"Chess Opening Trainer\" --out=dist --overwrite --electron-version=33.2.0 --icon=icon --ignore=\"^/(dist|\\.github|scripts)\""
+  },
+  "devDependencies": {
+    "@electron/packager": "18.3.6",
+    "electron": "33.2.0",
+    "stockfish": "19.0.2"
+  }
+}

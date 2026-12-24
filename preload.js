@@ -1,0 +1,2 @@
+const {contextBridge,ipcRenderer}=require('electron');
+contextBridge.exposeInMainWorld('native',{chesscom:p=>ipcRenderer.invoke('chesscom',p),explorer:(u,t)=>ipcRenderer.invoke('explorer',u,t),engineStart:(id,prof)=>ipcRenderer.send('sf:start',id,prof),engineSend:(id,c)=>ipcRenderer.send('sf:send',id,c),engineStop:id=>ipcRenderer.send('sf:stop',id),onEngine:cb=>ipcRenderer.on('sf:line',(_e,id,l)=>cb(id,l))});
